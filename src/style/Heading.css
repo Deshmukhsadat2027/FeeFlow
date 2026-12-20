@@ -1,0 +1,34 @@
+
+.page_heading{
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F3F4F6;
+}
+
+.heading_left p:nth-child(1){
+    font-size: 25px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.heading_left p:nth-child(2){
+    font-size: 18px;
+    font-weight: 400;
+    color: #6B7280;
+}
+
+.heading_btn{
+    padding: 10px 15px;
+    border: 0px solid;
+    background-color: #111827;
+    color: #FFFFFF;
+    border-radius: 15px;
+}
+
+.fa-plus{
+    font-size: 16px;
+    padding-right: 3px;
+}

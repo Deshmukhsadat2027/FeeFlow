@@ -1,0 +1,79 @@
+.studenttablecontainer{
+    padding: 30px 30px;
+    background-color: #FFFFFF;
+
+
+}
+.studenttable{
+    background-color: #FFFFFF;
+    color: #111827;
+    padding: 20px 30px;
+    overflow-x: auto;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    /* margin-bottom: 20px; */
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+
+}
+
+table{
+    width: 100%;
+    border: 1px solid #E5E7EB;
+    border-collapse: collapse;
+}
+
+table thead tr td{
+    border-bottom: 2px solid #E5E7EB;
+    padding: 20px;
+    background-color: #F9FAFB;
+    color: #374151;
+}
+
+table tbody tr td{
+    border-bottom: 1px solid #E5E7EB;
+    padding: 20px;
+    border-right: 1px solid #E5E7EB;
+    color: #4B5563;
+}
+
+.tablelist{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.studentavtar{
+    background-color: #F3F4F6;
+    padding: 5px;
+    color: #111827;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+}
+
+.tablelistdata p:nth-child(1){
+    font-weight: 600;
+    color: #111827;
+}
+
+.tablelistdata p:nth-child(2){
+    margin-top: 5px;
+    color: #6B7280;
+}
+
+/* StudentLIST */
+
+.actions{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.actions .edit{
+    padding: 5px 10px;
+    font-size: 18px;
+    border: 1px solid #D1D5DB;
+    border-radius: 10px;
+    background-color: #F3F4F6;
+    color: #111827;
+}

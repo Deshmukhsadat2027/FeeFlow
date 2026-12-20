@@ -1,0 +1,82 @@
+.addeditcontainer{
+    padding: 30px 30px;
+    background-color: #FFFFFF;
+
+}
+
+.add_edit {
+    background-color: #FFFFFF;
+    color: #111827;
+    padding: 20px 30px;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.addbody {
+    background-color: #F9FAFB;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    padding: 10px 10px;
+    /* width: 550px;*/
+    gap: 15px;
+
+    
+}
+
+.addheading p {
+    margin-top: 6px;
+    color: #111827;
+}
+
+.form_group {
+    padding: 15px 20px;
+}
+
+.form_group input {
+    margin-top: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    width: 100%;
+    padding: 5px 10px;
+    background-color: #FFFFFF;
+    color: #111827;
+}
+
+.form_group select {
+    margin-top: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    width: 100%;
+    padding: 5px 10px;
+    background-color: #FFFFFF;
+    color: #111827;
+}
+
+.addfooter {
+    grid-row: 5;
+    grid-column: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.addfooterbtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.addfooterbtn button {
+    padding: 6px 13px;
+    border: none;
+    border-radius: 5px;
+    background-color: #111827;
+    color: #FFFFFF;
+}
