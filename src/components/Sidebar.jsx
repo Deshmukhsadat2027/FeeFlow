@@ -1,5 +1,6 @@
 import React from 'react'
 import '../style/Sidebar.css'
+import { Link } from 'react-router-dom'
 
 const Sidebar = () => {
     return (
@@ -31,17 +32,17 @@ const Sidebar = () => {
                         <ul>
                             <li>
                                 <span><i className="fa-solid fa-house"></i></span>
-                                <a href="">Dashboard</a>
+                                <Link to='/'>Dashboard</Link>
                             </li>
 
                             <li>
                                 <span><i className="fa-solid fa-user-graduate"></i></span>
-                                <a href="">Student</a>
+                                <Link to='/Student'>Student</Link>
                             </li>
 
                             <li>
                                 <span><i className="fa-solid fa-money-bill-wave"></i></span>
-                                <a href="">Payment</a>
+                                <Link to='/Payment'>Payment</Link>
                             </li>
 
                             <li>

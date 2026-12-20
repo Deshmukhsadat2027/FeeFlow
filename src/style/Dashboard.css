@@ -1,4 +1,4 @@
-
+/* 
 .Dashboardmaincontainer {
     display: grid;
     grid-template-columns: 270px minmax(0, 1fr);
@@ -17,7 +17,7 @@
     min-height: 100vh;
 }
 
-.Dashboardmaincontainer > div:nth-child(2) {
+.Dashboardmaincontainer > div:nth-child(3) {
     grid-column: 2;
     min-width: 0;
     background-color: #F3F4F6;
@@ -29,4 +29,4 @@
 .StudentsRecords{
     width: 100%;
     min-width: 0;
-}
+} */
