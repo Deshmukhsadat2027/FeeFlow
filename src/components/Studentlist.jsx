@@ -62,7 +62,7 @@ const Studentlist = () => {
                                         </td>
                                         <td>
                                             <div className='actions'>
-                                                <div className='edit' onClick={handleEdit(student)}>
+                                                <div className='edit' onClick={()=>handleEdit(student)}>
                                                     <i className="fa-solid fa-pen"></i>
                                                 </div>
 

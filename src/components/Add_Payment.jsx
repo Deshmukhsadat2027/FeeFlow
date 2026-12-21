@@ -27,8 +27,6 @@ const Add_Payment = () => {
                                 })
                             }
 
-                            {/* <option value="AS">AWEZ SHAIKH</option>
-                            <option value="SS">SAYYED SHAHNAWAZ</option> */}
                         </select>
                     </div>
 
@@ -46,7 +44,7 @@ const Add_Payment = () => {
                         <label>Payment Method</label>
                         <br />
                         <select name="" id="">
-                            <option value="null" defaultChecked>Select Option</option>
+                            <option value="null" defaultValue>Select Option</option>
                             <option value="UPI">UPI</option>
                             <option value="DEBIT">DEBIT CARD</option>
                             <option value="NET BANKING">NET BANKING</option>
