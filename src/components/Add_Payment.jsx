@@ -1,7 +1,12 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import '../style/Add_Payment.css'
+import { Studentcontext } from '../context/Usercontext'
 
 const Add_Payment = () => {
+
+    const {dispatch} = useContext(Studentcontext);
+
+
     return (
         <div className='addpaymentcontainer'>
             <div className='addpayment'>
@@ -13,8 +18,8 @@ const Add_Payment = () => {
                 <div className='addpaymentbody'>
                     <div className='form_group' id='Add_Payment_Name'>
                         <label>Select Student</label>
-                        <select name="" id="">
-                            <option value="empty"> SELECT STUDENT</option>
+                        <select value={studentName} onChange={(e)=>{e.target.value}}>
+                            <option value=""> SELECT STUDENT</option>
                             <option value="SD">Deshmukh Sadat</option>
                             <option value="AS">AWEZ SHAIKH</option>
                             <option value="SS">SAYYED SHAHNAWAZ</option>

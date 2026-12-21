@@ -1,7 +1,11 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import '../style/StudentDashboardList.css'
+import { Studentcontext } from '../context/Usercontext'
 
 const StudentDashboardList = () => {
+
+    const { state } = useContext(Studentcontext);
+
     return (
         <>
             <div className='studenttable'>
@@ -19,128 +23,37 @@ const StudentDashboardList = () => {
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>
-                                <div className='tablelist'>
-                                    <div className='studentavtar'>
-                                        <span>RK</span>
-                                    </div>
+                        {
+                            state.map((student) => {
+                                return (<tr key={student.id} >
+                                    <td>
+                                        <div className='tablelist'>
+                                            <div className='studentavtar'>
+                                                <span>{student.name.slice(0, 2)}</span>
+                                            </div>
 
-                                    <div className='tablelistdata'>
-                                        <p>Rahul Kumar</p>
-                                        <p>rahul@gmail.com</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                MERN STACK
-                            </td>
-                            <td>$50,0000</td>
-                            <td>$50,500</td>
-                            <td>$0</td>
-                            <td>
-                                <p>PAID</p>
-                            </td>
+                                            <div className='tablelistdata'>
+                                                <p>{student.name}</p>
+                                                <p>{student.email}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {student.course}
+                                    </td>
+                                    <td>{student.totalFees}</td>
+                                    <td>{student.initialPayment}</td>
+                                    <td>{student.totalFees - student.initialPayment}</td>
+                                    <td>
+                                        <p>{student.status}</p>
+                                    </td>
 
-                        </tr>
-                         <tr>
-                            <td>
-                                <div className='tablelist'>
-                                    <div className='studentavtar'>
-                                        <span>RK</span>
-                                    </div>
-
-                                    <div className='tablelistdata'>
-                                        <p>Rahul Kumar</p>
-                                        <p>rahul@gmail.com</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                MERN STACK
-                            </td>
-                            <td>$50,0000</td>
-                            <td>$50,500</td>
-                            <td>$0</td>
-                            <td>
-                                <p>PAID</p>
-                            </td>
-
-                        </tr>
-                         <tr>
-                            <td>
-                                <div className='tablelist'>
-                                    <div className='studentavtar'>
-                                        <span>RK</span>
-                                    </div>
-
-                                    <div className='tablelistdata'>
-                                        <p>Rahul Kumar</p>
-                                        <p>rahul@gmail.com</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                MERN STACK
-                            </td>
-                            <td>$50,0000</td>
-                            <td>$50,500</td>
-                            <td>$0</td>
-                            <td>
-                                <p>PAID</p>
-                            </td>
-
-                        </tr>
-                         <tr>
-                            <td>
-                                <div className='tablelist'>
-                                    <div className='studentavtar'>
-                                        <span>RK</span>
-                                    </div>
-
-                                    <div className='tablelistdata'>
-                                        <p>Rahul Kumar</p>
-                                        <p>rahul@gmail.com</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                MERN STACK
-                            </td>
-                            <td>$50,0000</td>
-                            <td>$50,500</td>
-                            <td>$0</td>
-                            <td>
-                                <p>PAID</p>
-                            </td>
-
-                        </tr>
+                                </tr>)
 
 
-                        <tr>
-                            <td>
-                                <div className='tablelist'>
-                                    <div className='studentavtar'>
-                                        <span>SD</span>
-                                    </div>
+                            })
+                        }
 
-                                    <div className='tablelistdata'>
-                                        <p>Deshmukh Sadat</p>
-                                        <p>sadat@gmail.com</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                JAVA
-                            </td>
-                            <td>$40,0000</td>
-                            <td>$30,500</td>
-                            <td>$10,000</td>
-                            <td>
-                                <p>PARTIAL</p>
-                            </td>
-
-                        </tr>
                     </tbody>
 
                 </table>
