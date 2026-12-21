@@ -4,8 +4,7 @@ import { Studentcontext } from '../context/Usercontext'
 
 const Add_Payment = () => {
 
-    const {dispatch} = useContext(Studentcontext);
-
+    const { state, dispatch } = useContext(Studentcontext);
 
     return (
         <div className='addpaymentcontainer'>
@@ -18,11 +17,18 @@ const Add_Payment = () => {
                 <div className='addpaymentbody'>
                     <div className='form_group' id='Add_Payment_Name'>
                         <label>Select Student</label>
-                        <select value={studentName} onChange={(e)=>{e.target.value}}>
-                            <option value=""> SELECT STUDENT</option>
-                            <option value="SD">Deshmukh Sadat</option>
-                            <option value="AS">AWEZ SHAIKH</option>
-                            <option value="SS">SAYYED SHAHNAWAZ</option>
+                        <select name="" id="">
+                            <option value="empty"> SELECT STUDENT</option>
+
+                            {
+                                state.map((student) => {
+                                    return (<option key={student.id} value={student.name.slice(0, 2)}>{student.name}</option>
+                                    )
+                                })
+                            }
+
+                            {/* <option value="AS">AWEZ SHAIKH</option>
+                            <option value="SS">SAYYED SHAHNAWAZ</option> */}
                         </select>
                     </div>
 

@@ -6,6 +6,16 @@ const Studentlist = () => {
 
     const { state, dispatch } = useContext(Studentcontext);
 
+    function handleEdit(student){
+        // setstudentName(student.name);
+        // setEmail(student.email);
+        // setPhone(student.phone);
+        // settotalFees(student.totalFees);
+        // setinitialPayment(student.initialPayment);
+        // setnextPaymentDate(student.nextPaymentDate);
+        // setCourse(student.course);
+    }
+
 
     return (
         <>
@@ -52,7 +62,7 @@ const Studentlist = () => {
                                         </td>
                                         <td>
                                             <div className='actions'>
-                                                <div className='edit'>
+                                                <div className='edit' onClick={handleEdit(student)}>
                                                     <i className="fa-solid fa-pen"></i>
                                                 </div>
 
