@@ -15,7 +15,6 @@ const Add_Edit = () => {
     const [initialPayment, setinitialPayment] = useState("");
     const [course, setCourse] = useState("");
     const [nextPaymentDate, setnextPaymentDate] = useState("");
-    // const [status, setstatus] = useState("");
 
 
     function clearHandler() {
