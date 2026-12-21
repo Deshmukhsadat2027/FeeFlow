@@ -4,6 +4,48 @@ import { Studentcontext } from '../context/Usercontext';
 
 
 const Add_Edit = () => {
+
+    const { dispatch } = useContext(Studentcontext);
+
+
+    const [studentName, setstudentName] = useState("");
+    const [email, setEmail] = useState("");
+    const [phone, setPhone] = useState("");
+    const [totalFees, settotalFees] = useState("");
+    const [initialPayment, setinitialPayment] = useState("");
+    const [course, setCourse] = useState("");
+    const [nextPaymentDate, setnextPaymentDate] = useState("");
+
+
+    function clearHandler() {
+        setstudentName("");
+        setEmail("");
+        setPhone("");
+        settotalFees("");
+        setinitialPayment("");
+        setnextPaymentDate("");
+        setCourse("");
+    }
+
+    function submitHandler(event) {
+        event.preventDefault();
+        dispatch({
+            type: "ADD",
+            payload: {
+                id: Date.now(),
+                name: studentName,
+                email: email,
+                phone: phone,
+                course: course,
+                totalFees: totalFees,
+                initialPayment: initialPayment,
+                initialPaymentDate: new Date().toLocaleDateString("en-GB"),
+                nextPaymentDate: nextPaymentDate,
+                status: totalFees - initialPayment == 0 ? "Paid" : initialPayment > 0 ? "Partial" : "Not Paid"
+            }
+        })
+    }
+
     return (
         <>
             <form onSubmit={submitHandler}>

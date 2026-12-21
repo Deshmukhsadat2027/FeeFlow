@@ -22,7 +22,7 @@ const Add_Payment = () => {
 
                             {
                                 state.map((student) => {
-                                    return (<option key={student.id} value={student.name.slice(0, 2)}>{student.name}</option>
+                                    return (<option key={student.id} value={student.name}>{student.name}</option>
                                     )
                                 })
                             }
