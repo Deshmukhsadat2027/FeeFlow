@@ -43,7 +43,7 @@ const StudentDashboardList = () => {
                                     </td>
                                     <td>{student.totalFees}</td>
                                     <td>{student.initialPayment}</td>
-                                    <td>{student.totalFees - student.initialPayment}</td>
+                                    <td>{student.remainingPayment}</td>
                                     <td>
                                         <p>{student.status}</p>
                                     </td>

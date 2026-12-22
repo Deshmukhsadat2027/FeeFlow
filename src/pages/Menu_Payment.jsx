@@ -1,19 +1,16 @@
-import React, { useState } from 'react'
-import Studentlist from '../components/Studentlist'
+import React from 'react'
 import Add_Payment from '../components/Add_Payment'
+import StudentsRecord from '../components/StudentsRecord'
 
 const Menu_Payment = () => {
 
-  const[paymentStudent, setpaymentStudent] = useState("");
 
-  const[isPayment , setisPayment] = useState(false);
 
-  console.log(isPayment,paymentStudent)
   return (
     <div>
-      <Studentlist setpaymentStudent={setpaymentStudent} setisPayment={setisPayment} />
+      <StudentsRecord/>
 
-      <Add_Payment  paymentStudent={paymentStudent} isPayment={isPayment} setisPayment={setisPayment} />
+      <Add_Payment   />
     </div>
   )
 }

@@ -4,17 +4,15 @@ import { Studentcontext } from '../context/Usercontext'
 
 const Studentlist = ({ setselectStudent, setisEdit, setisPayment, setpaymentStudent }) => {
 
+
     const { state, dispatch } = useContext(Studentcontext);
 
 
 
     function handleEdit(student) {
-
+        
         setselectStudent(student);
         setisEdit(true);
-        setpaymentStudent(student);
-        setisPayment(true)
-
     }
 
 
@@ -57,7 +55,7 @@ const Studentlist = ({ setselectStudent, setisEdit, setisPayment, setpaymentStud
                                         </td>
                                         <td>{student.totalFees}</td>
                                         <td>{student.initialPayment} </td>
-                                        <td>{student.totalFees - student.initialPayment}</td>
+                                        <td>{student.remainingPayment}</td>
                                         <td>
                                             <p>{student.status}</p>
                                         </td>

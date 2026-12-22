@@ -11,7 +11,7 @@ const StudentsRecord = () => {
                     <div className='studentfeerecordheading_left'>
                         <div className='studentfeerecordheading_left_details'>
 
-                            <h3>Student Fee Records</h3>
+                            <h3>Student Fee Record</h3>
                             <p>Manage all student fee details</p>
                         </div>
 
