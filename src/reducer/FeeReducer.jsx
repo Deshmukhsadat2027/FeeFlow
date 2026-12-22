@@ -27,10 +27,6 @@ const FeeReducer = (state, action) => {
                 return student.id == action.payload.id ? { ...student, ...action.payload } : student
             });
 
-        case "RESET":
-            return [];
-
-
         default:
             return state;
     }
