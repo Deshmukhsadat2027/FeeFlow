@@ -30,7 +30,6 @@ const Add_Edit = ({ selectStudent, isEdit, setisEdit }) => {
             setinitialPayment(selectStudent.initialPayment);
             setnextPaymentDate(selectStudent.nextPaymentDate || "");
             setCourse(selectStudent.course);
-            // setisEdit(false);
         }
 
     }, [isEdit, selectStudent]);

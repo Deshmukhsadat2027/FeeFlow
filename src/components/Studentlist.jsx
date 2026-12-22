@@ -2,7 +2,7 @@ import React, { useContext } from 'react'
 import '../style/StudentDashboardList.css'
 import { Studentcontext } from '../context/Usercontext'
 
-const Studentlist = ({ setselectStudent, setisEdit }) => {
+const Studentlist = ({ setselectStudent, setisEdit, setisPayment, setpaymentStudent }) => {
 
     const { state, dispatch } = useContext(Studentcontext);
 
@@ -12,6 +12,9 @@ const Studentlist = ({ setselectStudent, setisEdit }) => {
 
         setselectStudent(student);
         setisEdit(true);
+        setpaymentStudent(student);
+        setisPayment(true)
+
     }
 
 

@@ -2,7 +2,7 @@ import React, { useContext } from 'react'
 import '../style/Add_Payment.css'
 import { Studentcontext } from '../context/Usercontext'
 
-const Add_Payment = () => {
+const Add_Payment = ({isPayment,setisPayment, paymentStudent}) => {
 
     const { state, dispatch } = useContext(Studentcontext);
 
