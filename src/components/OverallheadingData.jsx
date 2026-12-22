@@ -1,12 +1,22 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import '../style/OverallheadingData.css'
+import { Studentcontext } from '../context/Usercontext'
 
 const OverallheadingData = () => {
+    const { state } = useContext(Studentcontext);
+
+    const ramount = state.reduce((sum,student)=>{
+        return sum + student.remainingPayment
+    },0)
+
+    const pamount = state.reduce((sum,student)=>{
+        return sum + student.initialPayment
+    },0)
+
     return (
         <>
             <div className='overallheadingData'>
 
-                {/* Total Fees */}
                 <div className='top_icon'>
                     <div className='headingdatafull'>
                         <div className='headingdatasymbol'>
@@ -18,11 +28,12 @@ const OverallheadingData = () => {
                             <p>Total Fees</p>
                         </div>
                     </div>
-                    <h3>₹5,00,000</h3>
+                    <h3>{state.reduce((sum,student)=>{
+                            return sum + student.totalFees
+                    },0)}</h3>
                     <p>Total expected fees</p>
                 </div>
 
-                {/* Paid Amount */}
                 <div className='top_icon'>
                     <div className='headingdatafull'>
                         <div className='headingdatasymbol'>
@@ -34,11 +45,10 @@ const OverallheadingData = () => {
                             <p>Paid Amount</p>
                         </div>
                     </div>
-                    <h3>₹3,50,000</h3>
+                    <h3>{pamount}</h3>
                     <p>Successfully collected</p>
                 </div>
 
-                {/* Pending Fees */}
                 <div className='top_icon'>
                     <div className='headingdatafull'>
                         <div className='headingdatasymbol'>
@@ -50,11 +60,10 @@ const OverallheadingData = () => {
                             <p>Pending Fees</p>
                         </div>
                     </div>
-                    <h3>₹1,50,000</h3>
+                    <h3>{ ramount }</h3>
                     <p>Remaining amount</p>
                 </div>
 
-                {/* Total Students */}
                 <div className='top_icon'>
                     <div className='headingdatafull'>
                         <div className='headingdatasymbol'>
@@ -66,7 +75,7 @@ const OverallheadingData = () => {
                             <p>Total Students</p>
                         </div>
                     </div>
-                    <h3>120</h3>
+                    <h3>{state.length}</h3>
                     <p>Registered students</p>
                 </div>
 

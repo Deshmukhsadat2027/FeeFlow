@@ -38,7 +38,8 @@ const Add_Edit = ({ selectStudent, isEdit, setisEdit }) => {
     return (
         <>
             <form onSubmit={(e) => {
-                SubmitFunction(e,
+                SubmitFunction(
+                    e,
                     isEdit,
                     selectStudent,
                     dispatch,
@@ -49,16 +50,16 @@ const Add_Edit = ({ selectStudent, isEdit, setisEdit }) => {
                     totalFees,
                     initialPayment,
                     nextPaymentDate,
-                    () => ClearFunction(
-                        setstudentName,
-                        setEmail,
-                        setPhone,
-                        settotalFees,
-                        setinitialPayment,
-                        setnextPaymentDate,
-                        setCourse,
-                        setisEdit
-                    ))
+                    setstudentName,
+                    setEmail,
+                    setPhone,
+                    settotalFees,
+                    setinitialPayment,
+                    setnextPaymentDate,
+                    setCourse,
+                    setisEdit
+                );
+
             }}>
 
                 <div className='addeditcontainer'>

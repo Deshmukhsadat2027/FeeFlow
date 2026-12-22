@@ -15,7 +15,7 @@ const initialstate = [
         initialPayment: 30000,
         remainingPayment: 0,
         initialPaymentDate: "2026-12-01",
-        nextPaymentDate: null,
+        nextPaymentDate: "2026-12-25",
         transactionId: "TXN10001",
         paymentMethod: "UPI",
         status: "Completed"
@@ -44,10 +44,10 @@ const initialstate = [
         totalFees: 20000,
         initialPayment: 0,
         remainingPayment: 20000,
-        initialPaymentDate: null,
+        initialPaymentDate: "2026-12-01",
         nextPaymentDate: "2027-01-10",
-        transactionId: null,
-        paymentMethod: null,
+        transactionId: "TXN10003",
+        paymentMethod: "UPI",
         status: "Not Paid"
     },
     {
@@ -75,7 +75,7 @@ const initialstate = [
         initialPayment: 22000,
         remainingPayment: 0,
         initialPaymentDate: "2026-12-08",
-        nextPaymentDate: null,
+        nextPaymentDate: "2026-12-30",
         transactionId: "TXN10005",
         paymentMethod: "Net Banking",
         status: "Completed"
@@ -105,7 +105,7 @@ const initialstate = [
         initialPayment: 20000,
         remainingPayment: 0,
         initialPaymentDate: "2026-12-15",
-        nextPaymentDate: null,
+        nextPaymentDate: "2026-12-28",
         transactionId: "TXN10007",
         paymentMethod: "Credit Card",
         status: "Completed"
@@ -119,10 +119,10 @@ const initialstate = [
         totalFees: 30000,
         initialPayment: 0,
         remainingPayment: 30000,
-        initialPaymentDate: null,
+        initialPaymentDate: "2026-12-01",
         nextPaymentDate: "2027-01-15",
-        transactionId: null,
-        paymentMethod: null,
+        transactionId: "TXN10008",
+        paymentMethod: "Cash",
         status: "Not Paid"
     },
     {
@@ -149,14 +149,13 @@ const initialstate = [
         totalFees: 25000,
         initialPayment: 0,
         remainingPayment: 25000,
-        initialPaymentDate: null,
+        initialPaymentDate: "2026-12-01",
         nextPaymentDate: "2027-01-20",
-        transactionId: null,
-        paymentMethod: null,
+        transactionId: "TXN10010",
+        paymentMethod: "Debit Card",
         status: "Not Paid"
     }
 ];
-
 
 
 

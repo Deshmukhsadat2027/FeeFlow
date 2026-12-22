@@ -1,8 +1,19 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../style/StudentsRecord.css'
 import StudentDashboardList from './StudentDashboardList'
 
 const StudentsRecord = () => {
+    const [filter, setfilter] = useState(false);
+
+    function viewmoreHandler() {
+        if (filter == false) {
+            setfilter("All");
+        } else {
+            setfilter(false);
+        }
+
+    }
+
     return (
         <>
             <div className='studentfeerecord_container'>
@@ -15,12 +26,7 @@ const StudentsRecord = () => {
                             <p>Manage all student fee details</p>
                         </div>
 
-                        <div className='viewall'>
-                            <button>View ALL</button>
-                        </div>
                     </div>
-
-
 
                     <div className='studentfeerecordheading_right'>
                         <div className='studentfeerecordheading_right_searchbar'>
@@ -28,15 +34,15 @@ const StudentsRecord = () => {
                         </div>
 
                         <div className='studentfeerecordheading_right_buttons'>
-                            <button>All</button>
-                            <button>Paid</button>
-                            <button>Unpaid</button>
+                            <button onClick={() => { viewmoreHandler() }}>{filter == false ? "VIEW MORE" : "VIEW LESS"}</button>
+                            <button onClick={() => { setfilter("Paid") }}>Paid</button>
+                            <button onClick={() => { setfilter("Unpaid") }}>Unpaid</button>
                         </div>
                     </div>
 
                     <div className='studentlist'>
                         {/* BHAI YAHA STUDENT LIST KO COMPONENT LEKAR DIKHA */
-                            <StudentDashboardList/>
+                            <StudentDashboardList filter={filter} />
                         }
                     </div>
 

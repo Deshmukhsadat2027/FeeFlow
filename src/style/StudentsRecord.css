@@ -69,3 +69,8 @@
     background-color: #111827;
     color: #FFFFFF;
 }
+
+.viewall button:hover{
+    background-color: #55585d;
+    color: #111827;
+}

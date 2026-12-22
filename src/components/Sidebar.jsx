@@ -15,8 +15,8 @@ const Sidebar = () => {
                     </div>
 
                     <div className='brand_deatils'>
-                        <p>FeeTrack</p>
-                        <p>Management System</p>
+                        <p>FEE FLOW</p>
+                        <p>Fee Management System</p>
                     </div>
 
                 </div>

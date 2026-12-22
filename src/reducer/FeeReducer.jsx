@@ -4,7 +4,6 @@ const FeeReducer = (state, action) => {
 
     switch (action.type) {
 
-        // ADD STUDENT
         case "ADD": {
 
             const totalFees = Number(action.payload.totalFees);
@@ -22,19 +21,14 @@ const FeeReducer = (state, action) => {
                 remainingPayment: remainingPayment,
                 initialPaymentDate: action.payload.initialPaymentDate,
                 nextPaymentDate: action.payload.nextPaymentDate,
-                transactionId: action.payload.transactionId || null,
-                paymentMethod: action.payload.paymentMethod || null,
+                TransactionId: action.payload.TransactionId || null,
+                PaymentMethod: action.payload.PaymentMethod || null,
 
-                status: remainingPayment === 0
-                    ? "Completed"
-                    : initialPayment > 0
-                        ? "Partial"
-                        : "Not Paid"
+                status: remainingPayment === 0 ? "Completed" : initialPayment > 0 ? "Partial" : "Not Paid"
             }];
         }
 
 
-        // DELETE STUDENT
         case "DELETE":
 
             return state.filter((student) => {
@@ -42,7 +36,6 @@ const FeeReducer = (state, action) => {
             });
 
 
-        // UPDATE STUDENT DETAILS
         case "UPDATE":
 
             return state.map((student) => {
@@ -52,7 +45,6 @@ const FeeReducer = (state, action) => {
             });
 
 
-        // UPDATE PAYMENT
         case "PAYMENTUPDATE":
 
             return state.map((student) => {
@@ -66,12 +58,7 @@ const FeeReducer = (state, action) => {
 
                     const remainingBeforePayment = totalFees - alreadyPaid;
 
-                    // Validation
-                    if (
-                        !Number.isFinite(amount) ||
-                        amount <= 0 ||
-                        amount > remainingBeforePayment
-                    ) {
+                    if (!Number.isFinite(amount) || amount <= 0 || amount > remainingBeforePayment) {
                         return student;
                     }
 
@@ -86,15 +73,11 @@ const FeeReducer = (state, action) => {
 
                         remainingPayment: remainingPayment,
 
-                        transactionId: action.payload.transactionId,
+                        TransactionId: action.payload.TransactionId,
+                        PaymentMethod: action.payload.PaymentMethod,
 
-                        paymentMethod: action.payload.paymentMethod,
 
-                        initialPaymentDate: action.payload.paymentDate,
-
-                        status: remainingPayment === 0
-                            ? "Completed"
-                            : "Partial"
+                        status: remainingPayment === 0 ? "Completed" : "Partial"
                     };
                 }
 

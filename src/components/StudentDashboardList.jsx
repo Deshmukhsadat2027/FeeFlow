@@ -2,9 +2,25 @@ import React, { useContext } from 'react'
 import '../style/StudentDashboardList.css'
 import { Studentcontext } from '../context/Usercontext'
 
-const StudentDashboardList = () => {
+const StudentDashboardList = ({ filter }) => {
 
     const { state } = useContext(Studentcontext);
+
+
+    const filterStudent = state.filter((student) => {
+        if (filter == "All") {
+            return true
+        } else if (filter == "Paid") {
+            return student.status == "Completed"
+        } else if (filter == "Unpaid") {
+            return student.status != "Completed"
+        } else if (filter == false) {
+            return true
+        }
+    })
+
+    const displayStudent = filter === false ? filterStudent.slice(0, 5) : filterStudent
+
 
     return (
         <>
@@ -24,7 +40,7 @@ const StudentDashboardList = () => {
 
                     <tbody>
                         {
-                            state.map((student) => {
+                            displayStudent.map((student) => {
                                 return (<tr key={student.id} >
                                     <td>
                                         <div className='tablelist'>
