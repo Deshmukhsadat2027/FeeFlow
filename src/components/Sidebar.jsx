@@ -2,12 +2,24 @@ import React from 'react'
 import '../style/Sidebar.css'
 import { Link } from 'react-router-dom'
 
-const Sidebar = () => {
+const Sidebar = ({ handBurger, sethandBurger }) => {
+
+    function closeHandler() {
+        sethandBurger(!handBurger)
+    }
+
     return (
         <aside className='sidebar'>
 
             <div className='sidebarheader'>
 
+
+                <div className="close">
+                    <i
+                        className="fa-solid fa-xmark"
+                        onClick={closeHandler}
+                    ></i>
+                </div>
                 <div className='brand'>
 
                     <div className='brand_icon'>
@@ -18,6 +30,8 @@ const Sidebar = () => {
                         <p>FEE FLOW</p>
                         <p>Fee Management System</p>
                     </div>
+
+
 
                 </div>
 

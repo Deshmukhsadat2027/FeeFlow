@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import Navbar from './components/Navbar'
@@ -9,8 +9,8 @@ import '../src/App.css'
 import Usercontext, { Studentcontext } from './context/Usercontext'
 
 const App = () => {
+  const [handBurger, sethandBurger] = useState(false);
 
-  
   return (
 
 
@@ -19,11 +19,11 @@ const App = () => {
 
         <div className='Dashboardmaincontainer'>
 
-          <div className='Dashboardmaincontainer_Sidebar'>
-            <Sidebar />
+          <div className={`Dashboardmaincontainer_Sidebar ${handBurger ? "sidebar_open" : ""}`}>
+            <Sidebar handBurger={handBurger} sethandBurger={sethandBurger} />
           </div>
           <div className='Dashboardmaincontainer_Navbar'>
-            <Navbar />
+            <Navbar handBurger={handBurger} sethandBurger={sethandBurger}  />
           </div>
 
           <div>

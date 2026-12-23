@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import '../style/StudentDashboardList.css'
 import { Studentcontext } from '../context/Usercontext'
 
@@ -7,18 +7,40 @@ const Studentlist = ({ setselectStudent, setisEdit, setisPayment, setpaymentStud
 
     const { state, dispatch } = useContext(Studentcontext);
 
+    const [filter, setfilter] = useState(false);
 
-
-    function handleEdit(student) {
-        
-        setselectStudent(student);
-        setisEdit(true);
+    function viewHandler() {
+        if (filter == false) {
+            setfilter("All");
+        } else {
+            setfilter(false);
+        }
     }
 
+    const studentFilter = state.filter((student) => {
+            if(filter=="All"){
+                return true
+            }else if(filter=="Paid"){
+                return student.status == "Completed"
+            }else if(filter == "Unpaid"){
+                return student.status != "Completed"
+            }else if(filter==false){
+                return true
+            }
+    })
+
+    const deployeStudent = filter == false ? studentFilter.slice(0,5) : studentFilter
 
     return (
         <>
             <div className='studenttablecontainer'>
+                <div className='studentfeerecordheading_right'>
+                    <div className='studentfeerecordheading_right_buttons'>
+                        <button onClick={() => { viewHandler() }}>{filter == false ? "View More" : "View Less"}</button>
+                        <button onClick={() => { setfilter("Paid") }}>Paid</button>
+                        <button onClick={() => { setfilter("Unpaid") }}>Unpaid</button>
+                    </div>
+                </div>
                 <div className='studenttable'>
                     <table>
                         <thead>
@@ -36,7 +58,7 @@ const Studentlist = ({ setselectStudent, setisEdit, setisPayment, setpaymentStud
                         <tbody>
 
                             {
-                                state.map((student) => {
+                                deployeStudent.map((student) => {
                                     return (<tr key={student.id}>
                                         <td>
                                             <div className='tablelist'>

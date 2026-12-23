@@ -1,11 +1,19 @@
 import React from 'react'
 import '../style/Navbar.css'
 
-const Navbar = () => {
+const Navbar = ({ handBurger, sethandBurger }) => {
+
+    function handBurgerHandler() {
+        sethandBurger(!handBurger);
+    }
+
     return (
         <>
             <header className='navbar'>
                 <div className='navbarleft'>
+                    <div id='handBurger' onClick={() => { handBurgerHandler() }}>
+                        <i className="fa-solid fa-bars" ></i>
+                    </div>
                     <div className='navbar_search'>
                         <div className='searchnavbar'>
                             <span id='searchnavbar'>⌕</span>
