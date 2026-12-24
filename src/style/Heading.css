@@ -66,3 +66,9 @@
     }
 
 }
+
+@media screen and (max-width: 426px) {
+     .heading_left p:nth-child(2) {
+        font-size: 12px;
+    }
+}

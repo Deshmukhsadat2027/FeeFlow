@@ -119,5 +119,18 @@
     }
 }
 
+@media screen and (max-width: 426px) {
+    .brand_deatils p:nth-child(1) {
+    font-size: 18px;
+}
+
+.brand_deatils p:nth-child(2) {
+    font-size: 15px;
+}
+
+.brand_icon p:nth-child(1) {
+    font-size: 25px;
+}
+}
 
 
