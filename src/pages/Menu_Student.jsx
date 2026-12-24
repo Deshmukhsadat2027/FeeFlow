@@ -7,7 +7,7 @@ const Menu_Student = () => {
   const [selectStudent, setselectStudent] = useState(null);
 
   const [isEdit, setisEdit] = useState(false);
-  
+
   return (
     <div>
       <Studentlist setselectStudent={setselectStudent} setisEdit={setisEdit} />

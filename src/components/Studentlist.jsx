@@ -2,7 +2,7 @@ import React, { useContext, useState } from 'react'
 import '../style/StudentDashboardList.css'
 import { Studentcontext } from '../context/Usercontext'
 
-const Studentlist = ({ setselectStudent, setisEdit, setisPayment, setpaymentStudent }) => {
+const Studentlist = ({ setselectStudent, setisEdit }) => {
 
 
     const { state, dispatch } = useContext(Studentcontext);
@@ -17,19 +17,28 @@ const Studentlist = ({ setselectStudent, setisEdit, setisPayment, setpaymentStud
         }
     }
 
+
+
     const studentFilter = state.filter((student) => {
-            if(filter=="All"){
-                return true
-            }else if(filter=="Paid"){
-                return student.status == "Completed"
-            }else if(filter == "Unpaid"){
-                return student.status != "Completed"
-            }else if(filter==false){
-                return true
-            }
+        if (filter == "All") {
+            return true
+        } else if (filter == "Paid") {
+            return student.status == "Completed"
+        } else if (filter == "Unpaid") {
+            return student.status != "Completed"
+        } else if (filter == false) {
+            return true
+        }
     })
 
-    const deployeStudent = filter == false ? studentFilter.slice(0,5) : studentFilter
+    function handleEdit(student) {
+        setselectStudent(student);
+        setisEdit(true);
+    }
+
+    const deployeStudent = filter == false ? studentFilter.slice(0, 5) : studentFilter
+
+
 
     return (
         <>

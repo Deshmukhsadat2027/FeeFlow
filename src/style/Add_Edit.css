@@ -1,7 +1,8 @@
-.addeditcontainer{
-    padding: 30px 30px;
+.addeditcontainer {
+    padding: 30px;
     background-color: #FFFFFF;
-
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .add_edit {
@@ -10,73 +11,163 @@
     padding: 20px 30px;
     border: 1px solid #E5E7EB;
     border-radius: 12px;
-    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 3px 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.addheading p {
+    margin-top: 6px;
+    color: #6B7280;
 }
 
 .addbody {
     background-color: #F9FAFB;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(5, 1fr);
-    padding: 10px 10px;
-    /* width: 550px;*/
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    padding: 10px;
     gap: 15px;
-
-    
-}
-
-.addheading p {
-    margin-top: 6px;
-    color: #111827;
+    border-radius: 8px;
 }
 
 .form_group {
     padding: 15px 20px;
+    min-width: 0;
 }
 
-.form_group input {
-    margin-top: 10px;
-    border: 1px solid black;
-    border-radius: 5px;
-    width: 100%;
-    padding: 5px 10px;
-    background-color: #FFFFFF;
+.form_group label {
+    font-weight: 500;
     color: #111827;
 }
 
+.form_group input,
 .form_group select {
     margin-top: 10px;
-    border: 1px solid black;
+    border: 1px solid #D1D5DB;
     border-radius: 5px;
     width: 100%;
-    padding: 5px 10px;
+    padding: 10px;
     background-color: #FFFFFF;
     color: #111827;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.form_group input:focus,
+.form_group select:focus {
+    border-color: #111827;
 }
 
 .addfooter {
-    grid-row: 5;
-    grid-column: 2;
+    grid-row: auto;
+    grid-column: 1 / -1;
 
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
+    padding: 10px 20px;
 }
 
 .addfooterbtn {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
-    flex-direction: row;
     flex-wrap: wrap;
     gap: 10px;
     width: 100%;
 }
 
 .addfooterbtn button {
-    padding: 6px 13px;
+    padding: 9px 16px;
     border: none;
     border-radius: 5px;
     background-color: #111827;
     color: #FFFFFF;
+    cursor: pointer;
+}
+
+.addfooterbtn button:hover {
+    background-color: #374151;
+}
+
+@media screen and (max-width: 900px) {
+
+    .addeditcontainer {
+        padding: 20px;
+    }
+
+    .add_edit {
+        padding: 20px;
+    }
+
+    .form_group {
+        padding: 12px;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .addeditcontainer {
+        padding: 12px;
+    }
+
+    .add_edit {
+        padding: 15px;
+    }
+
+    .addbody {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .form_group {
+        padding: 10px;
+    }
+
+    .form_group input,
+    .form_group select {
+        padding: 10px;
+    }
+
+    .addfooter {
+        grid-column: 1;
+        padding: 10px;
+    }
+
+    .addfooterbtn {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .addfooterbtn button {
+        width: 100%;
+    }
+
+    .addfooterbtn>div {
+        width: 100%;
+    }
+
+}
+
+@media screen and (max-width: 380px) {
+
+    .addeditcontainer {
+        padding: 8px;
+    }
+
+    .add_edit {
+        padding: 12px;
+    }
+
+    .addheading h3 {
+        font-size: 18px;
+    }
+
+    .form_group {
+        padding: 8px;
+    }
+
 }

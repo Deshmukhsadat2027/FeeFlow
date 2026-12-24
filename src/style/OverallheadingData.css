@@ -102,3 +102,18 @@
 }
     
 }
+
+@media screen and (max-width:530px) {
+    .overallheadingData {
+    align-items: center;
+    padding: 0px 10px;
+}
+    
+}
+
+@media screen and (max-width: 426px) {
+    .top_icon {
+        width: 140px;
+    }
+}
+

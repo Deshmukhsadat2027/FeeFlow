@@ -1,8 +1,8 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect } from 'react'
 import '../style/StudentDashboardList.css'
 import { Studentcontext } from '../context/Usercontext'
 
-const StudentDashboardList = ({ filter }) => {
+const StudentDashboardList = ({ filter, setdeploye }) => {
 
     const { state } = useContext(Studentcontext);
 
@@ -21,6 +21,11 @@ const StudentDashboardList = ({ filter }) => {
 
     const displayStudent = filter === false ? filterStudent.slice(0, 5) : filterStudent
 
+    useEffect(() => {
+        setdeploye(displayStudent.length);
+    }, [displayStudent.length, setdeploye]);
+
+
 
     return (
         <>
@@ -34,6 +39,7 @@ const StudentDashboardList = ({ filter }) => {
                             <td>Total Fees</td>
                             <td>Paid</td>
                             <td>Pending</td>
+                            <td>Next Payment Date</td>
                             <td>Status</td>
                         </tr>
                     </thead>
@@ -60,9 +66,8 @@ const StudentDashboardList = ({ filter }) => {
                                     <td>{student.totalFees}</td>
                                     <td>{student.initialPayment}</td>
                                     <td>{student.remainingPayment}</td>
-                                    <td>
-                                        <p>{student.status}</p>
-                                    </td>
+                                    <td id='date'>{student.nextPaymentDate}</td>
+                                    <td><p>{student.status}</p></td>
 
                                 </tr>)
 

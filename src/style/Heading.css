@@ -1,5 +1,4 @@
-
-.page_heading{
+.page_heading {
     padding: 20px 30px;
     display: flex;
     flex-direction: row;
@@ -8,19 +7,19 @@
     background-color: #F3F4F6;
 }
 
-.heading_left p:nth-child(1){
+.heading_left p:nth-child(1) {
     font-size: 25px;
     font-weight: 700;
     color: #111827;
 }
 
-.heading_left p:nth-child(2){
+.heading_left p:nth-child(2) {
     font-size: 18px;
     font-weight: 400;
     color: #6B7280;
 }
 
-.heading_btn{
+.heading_btn {
     padding: 10px 15px;
     border: 0px solid;
     background-color: #111827;
@@ -28,7 +27,42 @@
     border-radius: 15px;
 }
 
-.fa-plus{
+.fa-plus {
     font-size: 16px;
     padding-right: 3px;
+}
+
+@media screen and (max-width:530px) {
+    .heading_btn {
+        padding: 10px 10px;
+        font-size: 10px;
+    }
+
+    .heading_btn i {
+        font-size: 10px;
+    }
+
+    .heading_left p:nth-child(1) {
+        font-size: 18px;
+    }
+
+    .heading_left p:nth-child(2) {
+        font-size: 14px;
+    }
+
+
+    .page_heading {
+        padding: 10px 10px;
+    }
+}
+
+@media screen and (max-width: 371px) {
+    .heading_btn {
+        font-size: 0px;
+        border-radius: 10%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
 }

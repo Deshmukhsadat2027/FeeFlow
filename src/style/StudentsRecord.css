@@ -1,4 +1,3 @@
-
 .studentfeerecord {
     padding: 30px 30px;
     margin-top: 20px;
@@ -39,7 +38,7 @@
     /* padding-bottom: 10px; */
 }
 
-.studentfeerecordheading_right_searchbar input{
+.studentfeerecordheading_right_searchbar input {
     padding: 10px 35px;
     border: 1px solid #D1D5DB;
     border-top-right-radius: 20px;
@@ -50,12 +49,12 @@
     color: #111827;
 }
 
-.studentfeerecordheading_right_buttons{
+.studentfeerecordheading_right_buttons {
     display: flex;
     gap: 8px;
 }
 
-.studentfeerecordheading_right_buttons button{
+.studentfeerecordheading_right_buttons button {
     padding: 5px 8px;
     border: 0px solid black;
     border-top-left-radius: 10px;
@@ -70,7 +69,40 @@
     color: #FFFFFF;
 }
 
-.viewall button:hover{
+.viewall button:hover {
     background-color: #55585d;
     color: #111827;
+}
+
+@media screen and (max-width:530px) {
+    .studentfeerecordheading_right {
+        flex-wrap: wrap;
+    }
+
+    .studentfeerecordheading_right_searchbar {
+        width: 100%;
+    }
+
+    .studentfeerecordheading_right_searchbar input {
+        padding: 10px 35px;
+        width: 100%;
+    }
+
+    .studentfeerecordheading_right {
+        gap: 15px;
+    }
+
+    .studentfeerecordheading_right_buttons {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .studentfeerecordheading_right_buttons button {
+
+        font-weight: 600;
+        padding: 8px 10px;
+    }
 }

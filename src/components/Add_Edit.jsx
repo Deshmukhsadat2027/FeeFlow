@@ -126,7 +126,7 @@ const Add_Edit = ({ selectStudent, isEdit, setisEdit }) => {
                                             setisEdit)}>Clear</button>
                                     </div>
                                     <div>
-                                        <button type='submit' className='addfooteraddstudent'>{isEdit == true ? "Update Student" : "Add Student"}</button>
+                                        <button type='submit' className='addfooteraddstudent' >{isEdit == true ? "Update Student" : "Add Student"}</button>
                                     </div>
 
                                 </div>

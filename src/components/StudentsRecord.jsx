@@ -1,9 +1,13 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import '../style/StudentsRecord.css'
 import StudentDashboardList from './StudentDashboardList'
+import { Studentcontext } from '../context/Usercontext';
 
 const StudentsRecord = () => {
     const [filter, setfilter] = useState(false);
+    const [deploye, setdeploye] = useState(0);
+
+    const { state } = useContext(Studentcontext);
 
     function viewmoreHandler() {
         if (filter == false) {
@@ -34,7 +38,7 @@ const StudentsRecord = () => {
                         </div>
 
                         <div className='studentfeerecordheading_right_buttons'>
-                            <button onClick={() => { viewmoreHandler() }}>{filter == false ? "VIEW MORE" : "VIEW LESS"}</button>
+                            <button onClick={() => { viewmoreHandler() }}>{filter == false ? "VIEW MORE" : "VIEW LESS"} {state.length - deploye} </button>
                             <button onClick={() => { setfilter("Paid") }}>Paid</button>
                             <button onClick={() => { setfilter("Unpaid") }}>Unpaid</button>
                         </div>
@@ -42,7 +46,7 @@ const StudentsRecord = () => {
 
                     <div className='studentlist'>
                         {/* BHAI YAHA STUDENT LIST KO COMPONENT LEKAR DIKHA */
-                            <StudentDashboardList filter={filter} />
+                            <StudentDashboardList filter={filter} setdeploye={setdeploye} />
                         }
                     </div>
 

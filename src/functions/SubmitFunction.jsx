@@ -22,7 +22,7 @@ function SubmitFunction(
     setnextPaymentDate,
     setCourse,
     setisEdit) {
-    event.preventDefault();
+    e.preventDefault();
 
     if (isEdit === true) {
         dispatch({
