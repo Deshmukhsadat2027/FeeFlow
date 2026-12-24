@@ -35,6 +35,13 @@ const Add_Edit = ({ selectStudent, isEdit, setisEdit }) => {
     }, [isEdit, selectStudent]);
 
 
+    useEffect(() => {
+        if (location.hash === "#studentAdd") {
+            document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth' })
+        }
+    }, [location])
+
+
     return (
         <>
             <form onSubmit={(e) => {
@@ -62,7 +69,7 @@ const Add_Edit = ({ selectStudent, isEdit, setisEdit }) => {
 
             }}>
 
-                <div className='addeditcontainer'>
+                <div className='addeditcontainer' id='studentAdd'>
                     <div className='add_edit'>
                         <div className='addheading'>
                             <h3>Add / Edit Student</h3>

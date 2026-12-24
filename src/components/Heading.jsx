@@ -5,9 +5,6 @@ import { useNavigate } from 'react-router-dom'
 const Heading = () => {
   const navigate = useNavigate();
 
-  function redirectStudent() {
-    navigate('/Student');
-  }
   return (
     <>
       <div className='page_heading'>
@@ -17,7 +14,7 @@ const Heading = () => {
         </div>
 
         <div className='heading_right'>
-          <button className='heading_btn' onClick={() => { redirectStudent() }}><i className="fa-solid fa-plus"></i> ADD STUDENT</button>
+          <button className='heading_btn' onClick={() => { navigate('/Student#studentAdd') }}><i className="fa-solid fa-plus"></i> ADD STUDENT</button>
         </div>
       </div>
     </>
